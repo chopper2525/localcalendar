@@ -1,0 +1,300 @@
+:root {
+    --bg-color: #f8f9fa;
+    --text-primary: #1f2937;
+    --text-secondary: #6b7280;
+    --accent-color: #3b82f6;
+    --sunday-color: #ef4444;
+    --saturday-color: #3b82f6;
+    --holiday-bg: #fef2f2;
+    --custom-holiday-bg: #ffe4e4;
+    /* Slightly different or same? User said "paint red like Sunday", so let's stick closer to sunday style */
+    --card-bg: #ffffff;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --radius-lg: 1rem;
+    --radius-md: 0.5rem;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', 'Noto Sans JP', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    margin: 0;
+    padding: clamp(0.5rem, 1.5vw, 2rem);
+    /* Dynamic padding */
+    display: flex;
+    flex-direction: column;
+    /* Fluid font size base - allows text to shrink significantly */
+    font-size: clamp(0.6rem, 0.9vw, 1.25rem);
+}
+
+.app-container {
+    width: 100%;
+    /* Full height usage */
+    height: auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1rem;
+    /* Removed vertical padding */
+    margin-bottom: 0.5rem;
+    /* Minimal separator */
+    height: 3rem;
+    /* Enforce short height */
+}
+
+h1 {
+    font-size: clamp(1.25rem, 2vw, 2rem);
+    /* Significantly smaller */
+    font-weight: 700;
+    line-height: 1;
+    /* Tight line height */
+    color: var(--text-primary);
+}
+
+.controls button {
+    background: var(--card-bg);
+    border: 1px solid #e5e7eb;
+    border-radius: 50%;
+    width: clamp(32px, 4vw, 56px);
+    /* Fluid button size */
+    height: clamp(32px, 4vw, 56px);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-sm);
+    color: var(--text-secondary);
+}
+
+.controls button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    color: var(--text-primary);
+}
+
+.calendar-grid {
+    flex: 1 1 auto;
+    display: grid;
+    /* Strict 4 columns by default, but allow shrinking */
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(0.5rem, 1.5vw, 2rem);
+    /* Fluid gap */
+    padding-bottom: 2rem;
+    overflow-y: auto;
+    align-content: start;
+}
+
+/* Responsive Breakpoints - Updated to allow 4 cols to stick longer */
+@media (max-width: 1000px) {
+
+    /* Moved down from 1600px/1200px */
+    .calendar-grid {
+        grid-template-columns: repeat(2, 1fr);
+        /* Skip to 2 cols on tablets */
+    }
+}
+
+@media (max-width: 500px) {
+    .calendar-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.month-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: clamp(0.75rem, 1.5vw, 2rem);
+    /* Fluid padding inside card */
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    /* Ensure consistent height to keep row alignment perfect */
+    height: 100%;
+    container-type: inline-size;
+    /* For container queries if supported or fallback */
+}
+
+.month-card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.month-title {
+    font-size: clamp(1.1rem, 2vw, 1.75rem);
+    font-weight: 700;
+    margin-bottom: clamp(0.5rem, 1.5vw, 1.5rem);
+    color: var(--text-primary);
+    border-bottom: 2px solid #f3f4f6;
+    padding-bottom: clamp(0.25rem, 0.5vw, 0.75rem);
+    text-align: center;
+}
+
+.days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    flex-grow: 1;
+    gap: clamp(1px, 0.4vw, 6px);
+    /* Fluid gap between days */
+    align-content: start;
+    /* Standardize row height, don't stretch to fill container */
+}
+
+.day-header {
+    font-size: 0.85em;
+    font-weight: 600;
+    color: var(--text-secondary);
+    padding-bottom: clamp(0.25rem, 0.5vw, 0.75rem);
+}
+
+/* Weekend Headers */
+.day-header:nth-child(7) {
+    color: var(--saturday-color);
+}
+
+.day-header:nth-child(1) {
+    color: var(--sunday-color);
+}
+
+.day-cell {
+    aspect-ratio: 1;
+    /* Keep square */
+    display: flex;
+    flex-direction: column;
+    /* Stack date and term */
+    align-items: center;
+    justify-content: center;
+    /* Center vertically */
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    font-size: 1.1em;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.1s;
+    line-height: 1.2;
+    /* Tighten line height for stacked text */
+}
+
+.date-number {
+    font-size: 1.2em;
+    line-height: 1;
+    margin-bottom: 2px;
+}
+
+.solar-term {
+    font-size: 0.45em;
+    /* Extremely small and subtle */
+    color: #9ca3af;
+    font-weight: 400;
+    line-height: 1;
+    white-space: nowrap;
+    /* Prevent wrapping */
+}
+
+/* If holiday or sunday, maybe tint the term slightly red too? or keep gray for contrast? Gray is better for hierarchy. */
+.day-cell.sunday .solar-term,
+.day-cell.public-holiday .solar-term {
+    color: #f87171;
+    /* Softer red to match theme but recede */
+}
+
+.day-cell.today .solar-term {
+    color: var(--text-primary);
+    /* Dark on yellow */
+    opacity: 0.7;
+}
+
+.day-cell.empty {
+    /* No longer generated, but kept for safety */
+    pointer-events: none;
+    cursor: default;
+}
+
+.day-cell:hover:not(.empty) {
+    background-color: #f3f4f6;
+    transform: scale(1.15);
+    /* Pop out effect */
+    z-index: 10;
+    /* Ensure it stays on top of neighbors */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    /* Nice floating shadow */
+    border-radius: 8px;
+    /* Ensure nice corners */
+}
+
+.day-cell.today {
+    background-color: #fffbeb;
+    /* Very light yellow */
+    color: var(--text-primary);
+    font-weight: 700;
+    border: 2px solid #f59e0b;
+    /* Amber border */
+    position: relative;
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
+    /* Subtle glow */
+}
+
+.today-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background-color: #ef4444;
+    /* Red */
+    color: white;
+    font-size: 0.55em;
+    padding: 2px 6px;
+    border-radius: 999px;
+    font-weight: 700;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    z-index: 5;
+}
+
+/* Base Red Styling for Sundays and Public Holidays */
+.day-cell.sunday,
+.day-cell.public-holiday {
+    color: var(--sunday-color);
+    background-color: var(--holiday-bg);
+}
+
+/* User Custom Holiday: Same style as Sunday/Holiday per request */
+.day-cell.custom-holiday {
+    color: var(--sunday-color);
+    /* Red text */
+    background-color: var(--custom-holiday-bg);
+    /* Red tint bg */
+    border: 1px solid var(--sunday-color);
+    /* Subtle border to distinguish user action? */
+}
+
+/* If a user toggles a Saturday or Today to be a holiday, holiday style should probably take precedence or overlay */
+.day-cell.custom-holiday.today {
+    background-color: var(--sunday-color);
+    /* Override blue today with red if force holiday? Or keep blue? Usually Today is paramount. Let's keep Today styling but maybe add red text? No, Today needs high contrast. Let's make custom holiday override normal styling but NOT Today. */
+}
+
+/* Stronger specificity for custom holiday overrides */
+.day-cell.custom-holiday:not(.today) {
+    color: var(--sunday-color);
+    background-color: var(--custom-holiday-bg);
+}
+
+.day-cell.saturday {
+    color: var(--saturday-color);
+}
+
+/* Specific Japanese Holiday Styling logic handles classes */
